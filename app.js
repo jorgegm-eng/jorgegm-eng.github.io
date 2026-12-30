@@ -18,7 +18,7 @@
       'card-focus-1': 'Máster en Ing. Informática (Web/Móvil) — UAL',
       'card-focus-2': 'Product Engineer & AI — Evolve',
       'card-focus-3': 'Becario de Ing. del Software — UAL (IoT / LoRa)',
-      'card-metric-repos': 'Repos públicos',
+      'card-metric-repos': 'Proyectos',
       'card-metric-focus': 'Full-Stack & IA',
       'card-metric-lang': 'Inglés B1',
 
@@ -37,12 +37,6 @@
       'proj-demo': 'Demo en vivo',
       'proj-summoner-desc':
         'API de analítica de partidas de League of Legends diseñada en C# / .NET con Clean Architecture (API, Application, Domain, Infrastructure) y despliegue contenerizado con Docker Compose.',
-      'proj-sgapp-desc':
-        'Aplicación web en PHP conectada a MySQL para la gestión y consulta de catálogo de clientes, con despliegue continuo y demo pública en Vercel.',
-      'proj-pris1-desc':
-        'Proyecto universitario de Ingeniería del Software (PRIS1) en la Universidad de Almería enfocado en análisis de requisitos, diseño arquitectónico y desarrollo colaborativo.',
-      'proj-tests-desc':
-        'Colección de ejercicios y suites de pruebas automatizadas en Java (INSO 23/24) orientadas a verificación de calidad, pruebas unitarias y fiabilidad de software.',
       'projects-more': 'Ver todos los repositorios en GitHub',
 
       'about-eyebrow': 'PERFIL',
@@ -130,7 +124,7 @@
       'card-focus-1': 'M.Sc. Computer Engineering (Web/Mobile) — UAL',
       'card-focus-2': 'Product Engineer & AI — Evolve',
       'card-focus-3': 'Software Engineering Fellow — UAL (IoT / LoRa)',
-      'card-metric-repos': 'Public repos',
+      'card-metric-repos': 'Projects',
       'card-metric-focus': 'Full-Stack & AI',
       'card-metric-lang': 'English B1',
 
@@ -149,12 +143,6 @@
       'proj-demo': 'Live demo',
       'proj-summoner-desc':
         'League of Legends match analytics backend API built with C# / .NET following Clean Architecture (API, Application, Domain, Infrastructure) and containerized via Docker Compose.',
-      'proj-sgapp-desc':
-        'PHP web application connected to MySQL for managing and browsing a customer catalog, with continuous deployment and a live public demo on Vercel.',
-      'proj-pris1-desc':
-        'University of Almería software engineering project (PRIS1) focused on requirements analysis, architectural modeling, and collaborative development.',
-      'proj-tests-desc':
-        'Collection of Java software testing exercises and automated test suites (INSO 23/24) centered on quality assurance, unit testing, and code reliability.',
       'projects-more': 'Browse all repositories on GitHub',
 
       'about-eyebrow': 'PROFILE',

@@ -268,8 +268,8 @@
 
             <footer class="grid grid-cols-3 gap-2.5 pt-4 border-t border-outline-variant/40">
               <div class="glass-pill rounded-lg px-3 py-2.5 flex flex-col gap-0.5">
-                <span class="font-title text-title-md text-on-surface tabular-nums">6</span>
-                <span class="font-label text-label-sm text-on-surface-variant" data-i18n="card-metric-repos">Repos públicos</span>
+                <span class="font-title text-title-md text-on-surface tabular-nums">3</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-i18n="card-metric-repos">Proyectos</span>
               </div>
               <div class="glass-pill rounded-lg px-3 py-2.5 flex flex-col gap-0.5">
                 <span class="font-title text-title-md text-on-surface">Product</span>
@@ -373,100 +373,30 @@
           </article>
         </div>
 
-        <!-- Secondary 2x2 compact glass grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
-          <!-- c) SummonerScope -->
-          <article class="glass-panel glass-panel-interactive rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
-            <header class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[19px] text-champagne" aria-hidden="true">folder_code</span>
-                <h3 class="font-title text-title-md text-on-surface">SummonerScope</h3>
-              </div>
-              <a href="https://github.com/jorgegm-eng/SummonerScope" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">
-                <span>GitHub</span>
-                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
-              </a>
+        <!-- Secondary full-width glass card: SummonerScope -->
+        <article class="glass-panel glass-panel-interactive rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <header class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-champagne" aria-hidden="true">folder_code</span>
+              <h3 class="font-title text-title-lg text-on-surface">SummonerScope</h3>
+              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-on-surface-variant">Clean Architecture</span>
             </header>
-            <p class="font-body text-body-sm text-on-surface-variant" data-i18n="proj-summoner-desc">
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-i18n="proj-summoner-desc">
               API de analítica de partidas de League of Legends diseñada en C# / .NET con Clean Architecture (API, Application, Domain, Infrastructure) y despliegue contenerizado con Docker Compose.
             </p>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">C# / .NET</span>
-              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">Clean Architecture</span>
-              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">Docker</span>
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+              <span class="glass-pill px-2.5 py-1 rounded-full font-label text-label-sm text-silver-slate">C# / .NET</span>
+              <span class="glass-pill px-2.5 py-1 rounded-full font-label text-label-sm text-silver-slate">Clean Architecture</span>
+              <span class="glass-pill px-2.5 py-1 rounded-full font-label text-label-sm text-silver-slate">Docker Compose</span>
             </div>
-          </article>
-
-          <!-- d) SGApp -->
-          <article class="glass-panel glass-panel-interactive rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
-            <header class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[19px] text-champagne" aria-hidden="true">deployed_code</span>
-                <h3 class="font-title text-title-md text-on-surface">SGApp</h3>
-              </div>
-              <div class="flex items-center gap-3">
-                <a href="https://github.com/jorgegm-eng/SGApp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">
-                  <span>GitHub</span>
-                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">north_east</span>
-                </a>
-                <a href="https://sgapp-coral.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:text-on-surface transition-colors">
-                  <span data-i18n="proj-demo">Demo en vivo</span>
-                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">north_east</span>
-                </a>
-              </div>
-            </header>
-            <p class="font-body text-body-sm text-on-surface-variant" data-i18n="proj-sgapp-desc">
-              Aplicación web en PHP conectada a MySQL para la gestión y consulta de catálogo de clientes, con despliegue continuo y demo pública en Vercel.
-            </p>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">PHP</span>
-              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">MySQL</span>
-              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">Vercel</span>
-            </div>
-          </article>
-
-          <!-- e) PROYECTO_PRIS1 -->
-          <article class="glass-panel glass-panel-interactive rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
-            <header class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[19px] text-champagne" aria-hidden="true">architecture</span>
-                <h3 class="font-title text-title-md text-on-surface">PROYECTO_PRIS1</h3>
-              </div>
-              <a href="https://github.com/jorgegm-eng/PROYECTO_PRIS1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">
-                <span>GitHub</span>
-                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
-              </a>
-            </header>
-            <p class="font-body text-body-sm text-on-surface-variant" data-i18n="proj-pris1-desc">
-              Proyecto universitario de Ingeniería del Software (PRIS1) en la Universidad de Almería enfocado en análisis de requisitos, diseño arquitectónico y desarrollo colaborativo.
-            </p>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">Software Engineering</span>
-              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">UAL</span>
-            </div>
-          </article>
-
-          <!-- f) 2324-tests -->
-          <article class="glass-panel glass-panel-interactive rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
-            <header class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <span class="material-symbols-outlined text-[19px] text-champagne" aria-hidden="true">verified</span>
-                <h3 class="font-title text-title-md text-on-surface">2324-tests</h3>
-              </div>
-              <a href="https://github.com/jorgegm-eng/2324-tests" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">
-                <span>GitHub</span>
-                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
-              </a>
-            </header>
-            <p class="font-body text-body-sm text-on-surface-variant" data-i18n="proj-tests-desc">
-              Colección de ejercicios y suites de pruebas automatizadas en Java (INSO 23/24) orientadas a verificación de calidad, pruebas unitarias y fiabilidad de software.
-            </p>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">Java</span>
-              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">Testing &amp; QA</span>
-            </div>
-          </article>
-        </div>
+          </div>
+          <div class="shrink-0">
+            <a href="https://github.com/jorgegm-eng/SummonerScope" target="_blank" rel="noopener noreferrer" class="glass-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-label text-label-md text-on-surface hover:text-champagne">
+              <span>GitHub</span>
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
+            </a>
+          </div>
+        </article>
 
         <div class="flex justify-center pt-1">
           <a href="https://github.com/jorgegm-eng?tab=repositories" target="_blank" rel="noopener noreferrer" class="glass-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-label text-label-md text-silver-slate hover:text-on-surface">
