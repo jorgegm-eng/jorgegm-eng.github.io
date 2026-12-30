@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jorge González Muñoz — Software Engineer &amp; Product Engineer</title>
+  <meta name="description" content="Portfolio de Jorge González Muñoz — Software Engineer, Product Engineer &amp; AI. Desarrollo Full-Stack, plataformas event-driven con IA y arquitectura limpia." />
+  <meta name="author" content="Jorge González Muñoz" />
+  <meta name="theme-color" content="#080A0F" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Jorge González Muñoz — Software Engineer &amp; Product Engineer" />
+  <meta property="og:description" content="Full-Stack Software Engineer &amp; Product Engineer &amp; AI. Proyectos open-source en GitHub, trayectoria y contacto." />
+  <meta property="og:url" content="https://jorgegm-eng.github.io/" />
+  <meta property="og:image" content="https://jorgegm-eng.github.io/assets/avatar.png" />
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..500,0..1&display=block" rel="stylesheet" />
+
+  <!-- Tailwind CSS with Stitch Design System Tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#080A0F',
+            'slate-canvas': '#0D1118',
+            'steel-blue': '#3B82F6',
+            'silver-slate': '#CBD5E1',
+            champagne: '#D8B88A',
+            primary: '#ADC6FF',
+            'on-primary': '#002E6A',
+            secondary: '#BDC8D3',
+            tertiary: '#E2C293',
+            background: '#080A0F',
+            'on-background': '#F1F5F9',
+            surface: '#0D1118',
+            'surface-container-lowest': '#0A0E15',
+            'surface-container-low': '#121721',
+            'surface-container': '#161B26',
+            'surface-container-high': '#1E2433',
+            'surface-container-highest': '#272E40',
+            'on-surface': '#F1F5F9',
+            'on-surface-variant': '#94A3B8',
+            outline: '#64748B',
+            'outline-variant': '#334155',
+            'inverse-surface': '#F8FAFC',
+            'inverse-on-surface': '#080A0F',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            headline: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            title: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            body: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            label: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+            'display-lg-mobile': ['34px', { lineHeight: '40px', letterSpacing: '-0.8px', fontWeight: '700' }],
+            'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+            'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'body-lg': ['17px', { lineHeight: '28px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-sm': ['13.5px', { lineHeight: '21px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.35px', fontWeight: '500' }],
+          },
+          spacing: {
+            section: '96px',
+          },
+          borderRadius: {
+            sm: '6px',
+            DEFAULT: '10px',
+            md: '12px',
+            lg: '16px',
+            xl: '20px',
+          },
+          transitionDuration: {
+            'state-change': '180ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="canvas-atmosphere text-on-surface font-body antialiased selection:bg-primary/20 selection:text-on-surface">
+  <div class="relative min-h-screen overflow-x-hidden">
+    <!-- Subtle architectural grid & micro-grain layers -->
+    <div class="pointer-events-none fixed inset-0 architectural-grid" aria-hidden="true"></div>
+    <div class="pointer-events-none fixed inset-0 noise-overlay" aria-hidden="true"></div>
+
+    <!-- 1. Floating Glass Top Navigation Pill -->
+    <header class="sticky top-5 z-50 px-4 sm:px-6 lg:px-12">
+      <nav aria-label="Navegación principal" class="glass-nav max-w-[1200px] mx-auto rounded-full px-4 sm:px-5 py-2.5 flex items-center justify-between gap-4">
+        <a href="#inicio" class="inline-flex items-center gap-2.5 text-on-surface hover:text-silver-slate transition-colors duration-state-change shrink-0">
+          <span class="w-2 h-2 rounded-full bg-champagne" aria-hidden="true"></span>
+          <span class="font-body text-label-lg text-on-surface tracking-tight">Jorge González</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-7">
+          <a href="#proyectos" class="nav-link font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-i18n="nav-projects">Proyectos</span>
+          </a>
+          <a href="#sobre-mi" class="nav-link font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-i18n="nav-about">Sobre mí</span>
+          </a>
+          <a href="#trayectoria" class="nav-link font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-i18n="nav-timeline">Trayectoria</span>
+          </a>
+          <a href="#stack" class="nav-link font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-i18n="nav-stack">Stack</span>
+          </a>
+          <a href="#contacto" class="nav-link font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-i18n="nav-contact">Contacto</span>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="glass-pill rounded-full p-0.5 inline-flex items-center" role="group" aria-label="Language selector">
+            <button id="lang-es" type="button" aria-pressed="true" class="px-2.5 py-1 rounded-full font-label text-label-sm bg-surface-container-highest text-on-surface transition-colors duration-state-change">ES</button>
+            <button id="lang-en" type="button" aria-pressed="false" class="px-2.5 py-1 rounded-full font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">EN</button>
+          </div>
+          <a
+            href="./assets/CV_Jorge_Gonzalez_Munoz_ES.pdf"
+            download
+            data-cv-dynamic
+            class="glass-btn hidden sm:inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full text-on-surface font-body text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span class="material-symbols-outlined text-[16px] text-champagne" aria-hidden="true">description</span>
+            <span>CV</span>
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="md:hidden glass-btn inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface"
+          >
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Dropdown Glass Menu -->
+      <div id="mobile-menu" class="hidden md:hidden max-w-[1200px] mx-auto mt-2.5 glass-nav rounded-xl p-4 flex flex-col gap-1">
+        <a href="#proyectos" class="px-3.5 py-2.5 rounded-lg font-body text-body-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors" data-i18n="nav-projects">Proyectos</a>
+        <a href="#sobre-mi" class="px-3.5 py-2.5 rounded-lg font-body text-body-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors" data-i18n="nav-about">Sobre mí</a>
+        <a href="#trayectoria" class="px-3.5 py-2.5 rounded-lg font-body text-body-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors" data-i18n="nav-timeline">Trayectoria</a>
+        <a href="#stack" class="px-3.5 py-2.5 rounded-lg font-body text-body-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors" data-i18n="nav-stack">Stack</a>
+        <a href="#contacto" class="px-3.5 py-2.5 rounded-lg font-body text-body-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors" data-i18n="nav-contact">Contacto</a>
+        <a href="./assets/CV_Jorge_Gonzalez_Munoz_ES.pdf" download data-cv-dynamic class="mt-2 glass-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-on-surface font-body text-label-lg">
+          <span class="material-symbols-outlined text-[18px] text-champagne" aria-hidden="true">download</span>
+          <span data-i18n="hero-cta-cv">Descargar CV</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="inicio" class="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-12 pt-16 sm:pt-20 pb-24 flex flex-col gap-20 lg:gap-section">
+
+      <!-- 2. Hero Section: Asymmetric Editorial Layout -->
+      <section aria-labelledby="hero-title" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left column (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col items-start gap-6">
+          <span role="status" class="glass-pill inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne" aria-hidden="true"></span>
+            <span class="font-label text-label-md text-silver-slate" data-i18n="hero-status">Disponible · Almería / Remoto</span>
+          </span>
+
+          <div class="flex flex-col gap-3">
+            <h1 id="hero-title" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Jorge González Muñoz
+            </h1>
+            <p class="font-label text-label-md text-champagne tracking-wide" data-i18n="hero-role">
+              Software Engineer · Product Engineer &amp; AI
+            </p>
+          </div>
+
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-i18n="hero-intro">
+            Construyo productos digitales full-stack con arquitectura limpia, interfaces cuidadas y sistemas de IA aplicados a problemas reales: desde plataformas B2B event-driven y analítica en tiempo real hasta automatización en producción.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a
+              href="#proyectos"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-inverse-surface text-inverse-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-silver-slate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <span data-i18n="hero-cta-projects">Ver proyectos</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+            </a>
+
+            <a
+              href="./assets/CV_Jorge_Gonzalez_Munoz_ES.pdf"
+              download
+              data-cv-dynamic
+              class="glass-btn inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md text-on-surface font-body text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <span class="material-symbols-outlined text-[18px] text-champagne" aria-hidden="true">download</span>
+              <span data-i18n="hero-cta-cv">Descargar CV</span>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2">
+            <a href="https://github.com/jorgegm-eng" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+              <span>GitHub</span>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">north_east</span>
+            </a>
+            <a href="https://www.linkedin.com/in/jorge-gonz%C3%A1lez-mu%C3%B1oz-841915412" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work</span>
+              <span>LinkedIn</span>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">north_east</span>
+            </a>
+            <a href="mailto:jorgegmmgg@gmail.com" class="inline-flex items-center gap-2 font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+              <span>jorgegmmgg@gmail.com</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right column (5 cols): Frosted Glass Profile Card -->
+        <aside class="lg:col-span-5">
+          <article class="glass-panel-elevated rounded-xl p-6 sm:p-7 flex flex-col gap-6">
+            <header class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-full overflow-hidden border border-white/15 bg-surface-container shrink-0 shadow-inner">
+                <img src="./assets/avatar.png" alt="Jorge González Muñoz" class="w-full h-full object-cover" />
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <h2 class="font-title text-title-lg text-on-surface truncate">Jorge González</h2>
+                <p class="font-label text-label-md text-on-surface-variant truncate" data-i18n="card-location">@jorgegm-eng · Almería, ES</p>
+              </div>
+            </header>
+
+            <div class="flex flex-col gap-3 pt-4 border-t border-outline-variant/40">
+              <span class="font-label text-label-sm text-champagne uppercase" data-i18n="card-focus-title">Enfoque actual</span>
+              <ul class="flex flex-col gap-2.5">
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-[18px] text-primary mt-0.5 shrink-0" aria-hidden="true">school</span>
+                  <span class="font-body text-body-sm text-silver-slate" data-i18n="card-focus-1">Máster en Ing. Informática (Web/Móvil) — UAL</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-[18px] text-champagne mt-0.5 shrink-0" aria-hidden="true">neurology</span>
+                  <span class="font-body text-body-sm text-silver-slate" data-i18n="card-focus-2">Product Engineer &amp; AI — Evolve</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-[18px] text-primary mt-0.5 shrink-0" aria-hidden="true">sensors</span>
+                  <span class="font-body text-body-sm text-silver-slate" data-i18n="card-focus-3">Becario de Ing. del Software — UAL (IoT / LoRa)</span>
+                </li>
+              </ul>
+            </div>
+
+            <footer class="grid grid-cols-3 gap-2.5 pt-4 border-t border-outline-variant/40">
+              <div class="glass-pill rounded-lg px-3 py-2.5 flex flex-col gap-0.5">
+                <span class="font-title text-title-md text-on-surface tabular-nums">6</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-i18n="card-metric-repos">Repos públicos</span>
+              </div>
+              <div class="glass-pill rounded-lg px-3 py-2.5 flex flex-col gap-0.5">
+                <span class="font-title text-title-md text-on-surface">Product</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-i18n="card-metric-focus">Full-Stack &amp; IA</span>
+              </div>
+              <div class="glass-pill rounded-lg px-3 py-2.5 flex flex-col gap-0.5">
+                <span class="font-title text-title-md text-on-surface tabular-nums">ES / EN</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-i18n="card-metric-lang">Inglés B1</span>
+              </div>
+            </footer>
+          </article>
+        </aside>
+      </section>
+
+      <!-- 3. Proyectos (Public GitHub Repositories) -->
+      <section id="proyectos" aria-labelledby="proyectos-title" class="reveal flex flex-col gap-10 scroll-mt-28">
+        <header class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-champagne" data-i18n="projects-eyebrow">REPOSITORIOS PÚBLICOS EN GITHUB</span>
+            <h2 id="proyectos-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-i18n="projects-title">Proyectos seleccionados</h2>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant max-w-md" data-i18n="projects-subtitle">
+            Plataformas event-driven con IA, PWAs mobile-first y repositorios de ingeniería publicados en mi perfil de GitHub.
+          </p>
+        </header>
+
+        <!-- Featured 2-column large glass cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          <!-- Featured a) SignalOps -->
+          <article class="glass-panel-elevated glass-panel-interactive rounded-xl p-6 sm:p-7 flex flex-col justify-between gap-6 h-full">
+            <div class="flex flex-col gap-4">
+              <header class="flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm text-champagne" data-i18n="proj-signalops-kicker">DESTACADO · B2B EVENT-DRIVEN + IA</span>
+                  <h3 class="font-headline text-headline-md text-on-surface">SignalOps</h3>
+                </div>
+                <span class="glass-pill rounded-full px-3 py-1 font-label text-label-sm text-silver-slate shrink-0">Hybrid RAG</span>
+              </header>
+
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-i18n="proj-signalops-desc">
+                Plataforma B2B event-driven de operaciones e incidentes con IA. Combina Hybrid RAG con PostgreSQL pgvector + RRF, agentes de triaje con Human-in-the-Loop, observabilidad SSE en tiempo real y orquestación bidireccional con n8n.
+              </p>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="glass-pill px-2.5 py-1 rounded-full font-label text-label-sm text-silver-slate">TypeScript</span>
+                <span class="glass-pill px-2.5 py-1 rounded-full font-label text-label-sm text-silver-slate">Next.js 15</span>
+                <span class="glass-pill px-2.5 py-1 rounded-full font-label text-label-sm text-silver-slate">Fastify</span>
+                <span class="glass-pill px-2.5 py-1 rounded-full font-label text-label-sm text-silver-slate">PostgreSQL</span>
+                <span class="glass-pill px-2.5 py-1 rounded-full font-label text-label-sm text-silver-slate">pgvector</span>
+                <span class="glass-pill px-2.5 py-1 rounded-full font-label text-label-sm text-silver-slate">Redis / BullMQ</span>
+                <span class="glass-pill px-2.5 py-1 rounded-full font-label text-label-sm text-silver-slate">n8n</span>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-outline-variant/40">
+              <span class="font-label text-label-sm text-on-surface-variant" data-i18n="proj-signalops-meta">SSE · Human-in-the-Loop · BullMQ</span>
+              <a href="https://github.com/jorgegm-eng/SignalOps" target="_blank" rel="noopener noreferrer" class="glass-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-label text-label-md text-on-surface hover:text-champagne">
+                <span>GitHub</span>
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Featured b) Vexly -->
+          <article class="glass-panel-elevated glass-panel-interactive rounded-xl p-6 sm:p-7 flex flex-col justify-between gap-6 h-full">
+            <div class="flex flex-col gap-4">
+              <header class="flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm text-champagne" data-i18n="proj-vexly-kicker">DESTACADO · PWA MOBILE-FIRST + IA</span>
+                  <h3 class="font-headline text-headline-md text-on-surface">Vexly</h3>
+                </div>
+                <span class="glass-pill rounded-full px-3 py-1 font-label text-label-sm text-silver-slate shrink-0">Gemini AI</span>
+              </header>
+
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-i18n="proj-vexly-desc">
+                PWA mobile-first de aprendizaje con IA que transforma temarios en PDF en planes de estudio adaptativos, flashcards, quizzes, preguntas cortas evaluadas en lote por IA, resúmenes planificados, calendario y rachas diarias.
+              </p>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="glass-pill px-2.5 py-1 rounded-full font-label text-label-sm text-silver-slate">TypeScript</span>
+                <span class="glass-pill px-2.5 py-1 rounded-full font-label text-label-sm text-silver-slate">Next.js 15</span>
+                <span class="glass-pill px-2.5 py-1 rounded-full font-label text-label-sm text-silver-slate">Supabase</span>
+                <span class="glass-pill px-2.5 py-1 rounded-full font-label text-label-sm text-silver-slate">Drizzle ORM</span>
+                <span class="glass-pill px-2.5 py-1 rounded-full font-label text-label-sm text-silver-slate">Google Gemini</span>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-outline-variant/40">
+              <span class="font-label text-label-sm text-on-surface-variant" data-i18n="proj-vexly-meta">PWA · Estudio adaptativo · Vercel</span>
+              <div class="flex items-center gap-2.5">
+                <a href="https://github.com/jorgegm-eng/Vexly" target="_blank" rel="noopener noreferrer" class="glass-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-label text-label-md text-on-surface hover:text-champagne">
+                  <span>GitHub</span>
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
+                </a>
+                <a href="https://vexly-lac.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-inverse-surface text-inverse-on-surface font-label text-label-md hover:bg-silver-slate transition-colors duration-state-change">
+                  <span data-i18n="proj-demo">Demo en vivo</span>
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
+                </a>
+              </div>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Secondary 2x2 compact glass grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+          <!-- c) SummonerScope -->
+          <article class="glass-panel glass-panel-interactive rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
+            <header class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[19px] text-champagne" aria-hidden="true">folder_code</span>
+                <h3 class="font-title text-title-md text-on-surface">SummonerScope</h3>
+              </div>
+              <a href="https://github.com/jorgegm-eng/SummonerScope" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">
+                <span>GitHub</span>
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
+              </a>
+            </header>
+            <p class="font-body text-body-sm text-on-surface-variant" data-i18n="proj-summoner-desc">
+              API de analítica de partidas de League of Legends diseñada en C# / .NET con Clean Architecture (API, Application, Domain, Infrastructure) y despliegue contenerizado con Docker Compose.
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">C# / .NET</span>
+              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">Clean Architecture</span>
+              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">Docker</span>
+            </div>
+          </article>
+
+          <!-- d) SGApp -->
+          <article class="glass-panel glass-panel-interactive rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
+            <header class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[19px] text-champagne" aria-hidden="true">deployed_code</span>
+                <h3 class="font-title text-title-md text-on-surface">SGApp</h3>
+              </div>
+              <div class="flex items-center gap-3">
+                <a href="https://github.com/jorgegm-eng/SGApp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">
+                  <span>GitHub</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">north_east</span>
+                </a>
+                <a href="https://sgapp-coral.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:text-on-surface transition-colors">
+                  <span data-i18n="proj-demo">Demo en vivo</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">north_east</span>
+                </a>
+              </div>
+            </header>
+            <p class="font-body text-body-sm text-on-surface-variant" data-i18n="proj-sgapp-desc">
+              Aplicación web en PHP conectada a MySQL para la gestión y consulta de catálogo de clientes, con despliegue continuo y demo pública en Vercel.
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">PHP</span>
+              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">MySQL</span>
+              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">Vercel</span>
+            </div>
+          </article>
+
+          <!-- e) PROYECTO_PRIS1 -->
+          <article class="glass-panel glass-panel-interactive rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
+            <header class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[19px] text-champagne" aria-hidden="true">architecture</span>
+                <h3 class="font-title text-title-md text-on-surface">PROYECTO_PRIS1</h3>
+              </div>
+              <a href="https://github.com/jorgegm-eng/PROYECTO_PRIS1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">
+                <span>GitHub</span>
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
+              </a>
+            </header>
+            <p class="font-body text-body-sm text-on-surface-variant" data-i18n="proj-pris1-desc">
+              Proyecto universitario de Ingeniería del Software (PRIS1) en la Universidad de Almería enfocado en análisis de requisitos, diseño arquitectónico y desarrollo colaborativo.
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">Software Engineering</span>
+              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">UAL</span>
+            </div>
+          </article>
+
+          <!-- f) 2324-tests -->
+          <article class="glass-panel glass-panel-interactive rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
+            <header class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[19px] text-champagne" aria-hidden="true">verified</span>
+                <h3 class="font-title text-title-md text-on-surface">2324-tests</h3>
+              </div>
+              <a href="https://github.com/jorgegm-eng/2324-tests" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">
+                <span>GitHub</span>
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
+              </a>
+            </header>
+            <p class="font-body text-body-sm text-on-surface-variant" data-i18n="proj-tests-desc">
+              Colección de ejercicios y suites de pruebas automatizadas en Java (INSO 23/24) orientadas a verificación de calidad, pruebas unitarias y fiabilidad de software.
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">Java</span>
+              <span class="glass-pill px-2.5 py-0.5 rounded-full font-label text-label-sm text-silver-slate">Testing &amp; QA</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="flex justify-center pt-1">
+          <a href="https://github.com/jorgegm-eng?tab=repositories" target="_blank" rel="noopener noreferrer" class="glass-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-label text-label-md text-silver-slate hover:text-on-surface">
+            <span data-i18n="projects-more">Ver todos los repositorios en GitHub</span>
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. Sobre mí y Trayectoria -->
+      <section id="sobre-mi" aria-labelledby="sobre-mi-title" class="reveal grid grid-cols-1 lg:grid-cols-12 gap-10 items-start scroll-mt-28">
+        <!-- Left column (5 cols): Sobre mí + Idiomas & Fortalezas -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-champagne" data-i18n="about-eyebrow">PERFIL</span>
+            <h2 id="sobre-mi-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-i18n="about-title">Sobre mí</h2>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-i18n="about-p1">
+              Como Ingeniero Informático por la Universidad de Almería, entiendo el desarrollo de software no solo como líneas de código, sino como la construcción de herramientas útiles, eficientes y alineadas con las necesidades reales del usuario.
+            </p>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-i18n="about-p2">
+              Tras trabajar en empresas de producto como Trainingym (.NET / Angular) y desarrollar plataformas de monitorización en tiempo real e IoT en la UAL, actualmente profundizo en ingeniería web/móvil avanzada junto con el programa de Product Engineer &amp; AI en Evolve. Busco situarme en la intersección entre ingeniería de software, experiencia de usuario y automatización mediante IA.
+            </p>
+          </div>
+
+          <!-- Compact glass card: Idiomas & Fortalezas -->
+          <article class="glass-panel rounded-xl p-6 flex flex-col gap-5">
+            <div class="flex flex-col gap-3">
+              <span class="font-label text-label-sm text-champagne uppercase" data-i18n="about-languages">Idiomas</span>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="glass-pill rounded-lg px-3.5 py-3 flex flex-col gap-1.5">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="font-title text-title-md text-on-surface" data-i18n="about-lang-es">Español</span>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface-variant" data-i18n="about-lang-es-level">Nativo</span>
+                  <div class="flex items-center gap-1 pt-0.5" aria-label="5 de 5">
+                    <span class="lang-dot filled"></span>
+                    <span class="lang-dot filled"></span>
+                    <span class="lang-dot filled"></span>
+                    <span class="lang-dot filled"></span>
+                    <span class="lang-dot filled"></span>
+                  </div>
+                </div>
+                <div class="glass-pill rounded-lg px-3.5 py-3 flex flex-col gap-1.5">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="font-title text-title-md text-on-surface" data-i18n="about-lang-en">Inglés</span>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface-variant" data-i18n="about-lang-en-level">Intermedio (B1)</span>
+                  <div class="flex items-center gap-1 pt-0.5" aria-label="3 de 5">
+                    <span class="lang-dot filled"></span>
+                    <span class="lang-dot filled"></span>
+                    <span class="lang-dot filled"></span>
+                    <span class="lang-dot"></span>
+                    <span class="lang-dot"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5 pt-4 border-t border-outline-variant/40">
+              <span class="font-label text-label-sm text-champagne uppercase" data-i18n="about-strengths">Fortalezas clave</span>
+              <div class="flex flex-wrap gap-2">
+                <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate" data-i18n="about-s1">Resolución de problemas</span>
+                <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate" data-i18n="about-s2">Orientación a producto</span>
+                <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate" data-i18n="about-s3">Trabajo en equipo</span>
+                <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate" data-i18n="about-s4">Adaptabilidad</span>
+                <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate" data-i18n="about-s5">Comunicación técnica</span>
+                <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate" data-i18n="about-s6">Aprendizaje continuo</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Right column (7 cols): Vertical Glass Timeline (Experiencia & Educación) -->
+        <div id="trayectoria" class="lg:col-span-7 flex flex-col gap-6 scroll-mt-28">
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-champagne" data-i18n="timeline-eyebrow">RECORRIDO</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-i18n="timeline-title">Trayectoria</h2>
+          </div>
+
+          <!-- Experiencia -->
+          <article class="glass-panel rounded-xl p-6 flex flex-col gap-5">
+            <header class="flex items-center justify-between gap-4">
+              <span class="font-label text-label-md text-on-surface uppercase tracking-wider" data-i18n="timeline-exp-heading">Experiencia</span>
+              <span class="material-symbols-outlined text-[19px] text-champagne" aria-hidden="true">terminal</span>
+            </header>
+
+            <div class="relative pl-6 border-l border-outline-variant/60 flex flex-col gap-7">
+              <!-- UAL -->
+              <div class="relative flex flex-col gap-1.5">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-champagne ring-4 ring-obsidian" aria-hidden="true"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-title text-title-md text-on-surface">Universidad de Almería (UAL)</h3>
+                  <span class="font-label text-label-sm text-champagne tabular-nums" data-i18n="exp-ual-date">Jun 2026 – Actualidad</span>
+                </div>
+                <p class="font-body text-body-sm text-silver-slate font-medium" data-i18n="exp-ual-role">Becario de Ingeniería del Software · Almería</p>
+                <ul class="mt-1 flex flex-col gap-1.5 text-body-sm text-on-surface-variant list-disc pl-4 marker:text-outline">
+                  <li data-i18n="exp-ual-b1">Desarrollo Full-Stack de plataforma web para la monitorización en tiempo real del suministro de agua y presión del campus.</li>
+                  <li data-i18n="exp-ual-b2">Dashboards interactivos con gráficas dinámicas (Chart.js) y mapas geolocalizados (Leaflet) para análisis histórico y predicciones.</li>
+                  <li data-i18n="exp-ual-b3">Despliegue de redes LoRa (IoT) y optimización de bases de datos relacionales para centralizar telemetría de sensores.</li>
+                </ul>
+              </div>
+
+              <!-- Trainingym -->
+              <div class="relative flex flex-col gap-1.5">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-obsidian" aria-hidden="true"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-title text-title-md text-on-surface">Trainingym</h3>
+                  <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-i18n="exp-tg-date">Mar 2026 – Abr 2026</span>
+                </div>
+                <p class="font-body text-body-sm text-silver-slate font-medium" data-i18n="exp-tg-role">Prácticas como Desarrollador Full-Stack · Almería</p>
+                <ul class="mt-1 flex flex-col gap-1.5 text-body-sm text-on-surface-variant list-disc pl-4 marker:text-outline">
+                  <li data-i18n="exp-tg-b1">Desarrollo Full-Stack de funcionalidades y arquitectura de datos con APIs en .NET / C# e integración de vistas en Angular.</li>
+                  <li data-i18n="exp-tg-b2">Resolución de bugs, refactorización y optimización de flujos de webhooks, login, asistencia y ediciones múltiples.</li>
+                  <li data-i18n="exp-tg-b3">Trabajo en equipo Agile con Jira, Git, Azure DevOps, Pull Requests y despliegues en sandbox mediante CI/CD.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Educación -->
+          <article class="glass-panel rounded-xl p-6 flex flex-col gap-5">
+            <header class="flex items-center justify-between gap-4">
+              <span class="font-label text-label-md text-on-surface uppercase tracking-wider" data-i18n="timeline-edu-heading">Educación</span>
+              <span class="material-symbols-outlined text-[19px] text-primary" aria-hidden="true">school</span>
+            </header>
+
+            <div class="relative pl-6 border-l border-outline-variant/60 flex flex-col gap-5">
+              <div class="relative flex flex-col gap-1">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-champagne ring-4 ring-obsidian" aria-hidden="true"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-title text-title-md text-on-surface">Evolve</h3>
+                  <span class="font-label text-label-sm text-champagne tabular-nums" data-i18n="edu-evolve-date">Oct 2026 – Actualidad</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant" data-i18n="edu-evolve-desc">Product Engineer &amp; AI · Madrid — Producto digital, agentes y sistemas de IA en producción.</p>
+              </div>
+
+              <div class="relative flex flex-col gap-1">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-silver-slate ring-4 ring-obsidian" aria-hidden="true"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-title text-title-md text-on-surface">Universidad de Almería (UAL)</h3>
+                  <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-i18n="edu-master-date">Sep 2026 – Actualidad</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant" data-i18n="edu-master-desc">Máster en Ingeniería Informática — Desarrollo de aplicaciones Web y Móvil.</p>
+              </div>
+
+              <div class="relative flex flex-col gap-1">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-outline ring-4 ring-obsidian" aria-hidden="true"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-title text-title-md text-on-surface">Universidad de Almería (UAL)</h3>
+                  <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-i18n="edu-degree-date">Sep 2022 – Jun 2026</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant" data-i18n="edu-degree-desc">Grado en Ingeniería Informática.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Stack Técnico: 3-column bento grid -->
+      <section id="stack" aria-labelledby="stack-title" class="reveal flex flex-col gap-10 scroll-mt-28">
+        <header class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-champagne" data-i18n="stack-eyebrow">ECOSISTEMA</span>
+            <h2 id="stack-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-i18n="stack-title">Stack técnico</h2>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant max-w-md" data-i18n="stack-subtitle">
+            Lenguajes, frameworks, bases de datos y herramientas con las que diseño, construyo y despliego soluciones de punta a punta.
+          </p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          <!-- 1. Lenguajes -->
+          <article class="glass-panel rounded-xl p-6 flex flex-col gap-4 h-full">
+            <header class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[19px] text-champagne" aria-hidden="true">code_blocks</span>
+              <h3 class="font-title text-title-md text-on-surface" data-i18n="stack-cat-1">Lenguajes</h3>
+            </header>
+            <div class="flex flex-wrap gap-2">
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">TypeScript</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">JavaScript</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">C#</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">Java</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">Python</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">PHP</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">SQL</span>
+            </div>
+          </article>
+
+          <!-- 2. Backend & APIs -->
+          <article class="glass-panel rounded-xl p-6 flex flex-col gap-4 h-full">
+            <header class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[19px] text-primary" aria-hidden="true">dns</span>
+              <h3 class="font-title text-title-md text-on-surface" data-i18n="stack-cat-2">Backend &amp; APIs</h3>
+            </header>
+            <div class="flex flex-wrap gap-2">
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">.NET / ASP.NET Core</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">Fastify</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">Spring Boot</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">EF Core / LINQ</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">REST / Webhooks</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">SSE / Event-Driven</span>
+            </div>
+          </article>
+
+          <!-- 3. Frontend & Móvil -->
+          <article class="glass-panel rounded-xl p-6 flex flex-col gap-4 h-full">
+            <header class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[19px] text-champagne" aria-hidden="true">web</span>
+              <h3 class="font-title text-title-md text-on-surface" data-i18n="stack-cat-3">Frontend &amp; Móvil</h3>
+            </header>
+            <div class="flex flex-wrap gap-2">
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">Next.js</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">React</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">React Native</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">Angular</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">Tailwind CSS</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">MAUI / Blazor</span>
+            </div>
+          </article>
+
+          <!-- 4. Bases de Datos -->
+          <article class="glass-panel rounded-xl p-6 flex flex-col gap-4 h-full">
+            <header class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[19px] text-primary" aria-hidden="true">database</span>
+              <h3 class="font-title text-title-md text-on-surface" data-i18n="stack-cat-4">Bases de Datos</h3>
+            </header>
+            <div class="flex flex-wrap gap-2">
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">PostgreSQL</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">pgvector</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">SQL Server</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">MySQL</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">Supabase</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">Redis</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">Drizzle ORM</span>
+            </div>
+          </article>
+
+          <!-- 5. Cloud, DevOps & Automatización -->
+          <article class="glass-panel rounded-xl p-6 flex flex-col gap-4 h-full">
+            <header class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[19px] text-champagne" aria-hidden="true">cloud_sync</span>
+              <h3 class="font-title text-title-md text-on-surface" data-i18n="stack-cat-5">Cloud, DevOps &amp; Automatización</h3>
+            </header>
+            <div class="flex flex-wrap gap-2">
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">Google Cloud</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">Docker</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">Azure DevOps</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">CI/CD</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">n8n</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">Git / Jira</span>
+            </div>
+          </article>
+
+          <!-- 6. IA & Analítica -->
+          <article class="glass-panel rounded-xl p-6 flex flex-col gap-4 h-full">
+            <header class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[19px] text-primary" aria-hidden="true">neurology</span>
+              <h3 class="font-title text-title-md text-on-surface" data-i18n="stack-cat-6">IA &amp; Analítica</h3>
+            </header>
+            <div class="flex flex-wrap gap-2">
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">LLM APIs / Gemini</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">Hybrid RAG</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">AI Agents / HITL</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">Chart.js</span>
+              <span class="glass-pill px-3 py-1 rounded-full font-label text-label-sm text-silver-slate">Leaflet</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. Contacto & Footer -->
+      <section id="contacto" aria-labelledby="contacto-title" class="reveal scroll-mt-28">
+        <div class="glass-panel-elevated rounded-xl p-8 md:p-12 text-center flex flex-col items-center gap-6">
+          <span class="font-label text-label-md text-champagne" data-i18n="contact-eyebrow">CONTACTO</span>
+          <h2 id="contacto-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface max-w-xl text-balance" data-i18n="contact-title">
+            ¿Hablamos sobre ingeniería, producto o IA?
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant max-w-lg text-pretty" data-i18n="contact-subtitle">
+            Abierto a oportunidades en ingeniería de software, desarrollo full-stack y producto con IA en remoto o Almería.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+            <a
+              href="mailto:jorgegmmgg@gmail.com"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-inverse-surface text-inverse-on-surface font-body text-label-lg hover:bg-silver-slate transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+              <span>jorgegmmgg@gmail.com</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/jorge-gonz%C3%A1lez-mu%C3%B1oz-841915412"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="glass-btn inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md font-body text-label-lg text-on-surface"
+            >
+              <span>LinkedIn</span>
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
+            </a>
+
+            <a
+              href="https://github.com/jorgegm-eng"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="glass-btn inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md font-body text-label-lg text-on-surface"
+            >
+              <span>GitHub</span>
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-5 border-t border-outline-variant/40 w-full max-w-md">
+            <a href="./assets/CV_Jorge_Gonzalez_Munoz_ES.pdf" download class="glass-pill inline-flex items-center gap-2 px-4 py-2 rounded-full font-label text-label-sm text-silver-slate hover:text-on-surface hover:border-white/20 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-champagne" aria-hidden="true">download</span>
+              <span data-i18n="contact-cv-es">Descargar CV (ES)</span>
+            </a>
+            <a href="./assets/CV_Jorge_Gonzalez_Munoz_EN.pdf" download class="glass-pill inline-flex items-center gap-2 px-4 py-2 rounded-full font-label text-label-sm text-silver-slate hover:text-on-surface hover:border-white/20 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-champagne" aria-hidden="true">download</span>
+              <span data-i18n="contact-cv-en">Download CV (EN)</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-12 pb-12 pt-5 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-outline-variant/30">
+      <p class="font-label text-label-sm text-on-surface-variant" data-i18n="footer-copy">
+        © 2026 Jorge González Muñoz · Almería, España
+      </p>
+      <p class="font-label text-label-sm text-on-surface-variant" data-i18n="footer-role">
+        Software Engineer &amp; Product Engineer
+      </p>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

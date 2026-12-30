@@ -1,0 +1,222 @@
+/* Obsidian Slate Editorial — Stitch Design System Implementation */
+
+:root {
+  --obsidian: #080A0F;
+  --slate-canvas: #0D1118;
+  --steel-blue: #3B82F6;
+  --silver-slate: #CBD5E1;
+  --champagne: #D8B88A;
+  --on-surface: #F1F5F9;
+  --on-surface-variant: #94A3B8;
+  --outline-variant: #334155;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #080A0F;
+}
+
+/* Architectural dark-slate ground with whisper-quiet atmospheric washes */
+.canvas-atmosphere {
+  background-color: #080A0F;
+  background-image:
+    radial-gradient(ellipse 68% 42% at 18% 6%, rgba(59, 130, 246, 0.085), transparent 65%),
+    radial-gradient(ellipse 55% 38% at 84% 14%, rgba(203, 213, 225, 0.055), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 76% 52%, rgba(216, 184, 138, 0.035), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 45% 74%, rgba(59, 130, 246, 0.045), transparent 70%),
+    linear-gradient(180deg, #080A0F 0%, #0D1118 52%, #080A0F 100%);
+  background-attachment: fixed;
+}
+
+/* Subtle architectural hairline grid backdrop */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 52% at 50% 14%, black 18%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 52% at 50% 14%, black 18%, transparent 80%);
+}
+
+/* Subtle architectural film grain for tactile frosted-glass depth */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity: 0.45;
+}
+
+/* Authentic frosted glass panels */
+.glass-nav {
+  background: rgba(13, 17, 24, 0.72);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 16px 40px -12px rgba(0, 0, 0, 0.58);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.042);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13);
+}
+
+.glass-panel-elevated {
+  background: rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 20px 44px -18px rgba(0, 0, 0, 0.52);
+}
+
+.glass-panel-interactive {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    transform 180ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.glass-panel-interactive::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+    rgba(255, 255, 255, 0.055),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 220ms cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+}
+
+.glass-panel-interactive:hover::before {
+  opacity: 1;
+}
+
+.glass-panel-interactive:hover {
+  background: rgba(255, 255, 255, 0.072);
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 24px 48px -20px rgba(0, 0, 0, 0.62);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-btn {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition:
+    background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    color 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.glass-btn:hover {
+  background: rgba(255, 255, 255, 0.095);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 0, 'opsz' 20;
+}
+
+/* Language proficiency dots */
+.lang-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.lang-dot.filled {
+  background: #D8B88A;
+}
+
+/* Subtle section reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 420ms cubic-bezier(0.2, 0, 0, 1),
+    transform 420ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .glass-panel-interactive:hover {
+    transform: none;
+  }
+}
+
+/* Active nav link underline indicator */
+.nav-link {
+  position: relative;
+}
+
+.nav-link.active {
+  color: #F1F5F9;
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: #D8B88A;
+}
+
+/* Scrollbar refinement */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080A0F;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.36);
+}
